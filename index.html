@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>WebGIS Waspada OPT Kabupaten Bondowoso</title>
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+
+  <link rel="stylesheet" href="./static/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <h1>WebGIS Waspada OPT Kabupaten Bondowoso</h1>
+      <p class="subtitle">Visualisasi Prioritas (P) dan Tidak Prioritas (TP) per periode</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="./data/bondowoso_kecamatan.geojson" download>Unduh GeoJSON</a>
+      <a class="btn" href="./data/opt_bondowoso.json" download>Unduh data OPT (JSON)</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Filter</h2>
+
+      <div class="field">
+        <label for="periode">Periode</label>
+        <select id="periode"></select>
+        <div class="mini">Contoh: OKT 1 = Oktober I, OKT 2 = Oktober II, dst.</div>
+      </div>
+
+      <div class="field">
+        <label for="status">Kriteria</label>
+        <select id="status">
+          <option value="">Semua</option>
+          <option value="P">Prioritas (P)</option>
+          <option value="TP">Tidak Prioritas (TP)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <button id="apply" class="btn primary" type="button">Terapkan</button>
+        <button id="reset" class="btn" type="button">Reset</button>
+      </div>
+
+      <hr/>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Total kecamatan</div><div class="v" id="st_total">-</div></div>
+        <div class="stat"><div class="k">Prioritas (P)</div><div class="v" id="st_p">-</div></div>
+        <div class="stat"><div class="k">Tidak Prioritas (TP)</div><div class="v" id="st_tp">-</div></div>
+      </div>
+
+      <h2>Data</h2>
+      <input id="search" class="search" placeholder="Cari kecamatan..."/>
+      <div class="tableWrap">
+        <table id="tbl">
+          <thead><tr><th>Kecamatan</th><th>Periode</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section class="mapWrap">
+      <div id="map"></div>
+
+      <div class="legend" id="legendBox">
+        <div class="lg-title" id="legendTitle">Legenda</div>
+        <div class="lg-row"><span class="swatch swP"></span> Prioritas (P)</div>
+        <div class="lg-row"><span class="swatch swTP"></span> Tidak Prioritas (TP)</div>
+        <div class="lg-row"><span class="swatch swNA"></span> Tidak ada data</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+
+  <script src="./static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* Tema putih-hijau (ringkas & rapi) */
+:root{
+  --bg:#f6fbf7;
+  --panel:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --green:#22c55e;
+  --green2:#16a34a;
+  --red:#ef4444;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+
+.topbar{
+  display:flex;gap:16px;align-items:flex-start;justify-content:space-between;
+  padding:16px 18px;border-bottom:1px solid var(--border);
+  background:#0f172a;color:#e5e7eb;position:sticky;top:0;z-index:10
+}
+.topbar h1{margin:0;font-size:18px}
+.subtitle{margin:6px 0 0;color:#cbd5e1;font-size:13px;line-height:1.35}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  color:#e5e7eb;text-decoration:none;background:transparent;cursor:pointer;font-size:13px
+}
+.btn.primary{background:rgba(34,197,94,.22);border-color:rgba(34,197,94,.45)}
+
+.layout{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 86px)}
+.panel{
+  padding:16px;border-right:1px solid var(--border);background:var(--panel)
+}
+.panel h2{margin:12px 0 8px;font-size:14px;color:#0f172a}
+.field{margin:10px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);
+  background:#fff;color:var(--text);outline:none
+}
+.field input:focus,.field select:focus{border-color:rgba(34,197,94,.6);box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+.mini{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.35}
+
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.stat{padding:10px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.stat .k{color:var(--muted);font-size:11px}
+.stat .v{font-size:18px;margin-top:4px;font-weight:800;color:#0f172a}
+#st_p{color:var(--red)}
+#st_tp{color:var(--green2)}
+
+.search{
+  width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);
+  background:#fff;color:var(--text);margin-bottom:10px
+}
+
+.tableWrap{border:1px solid var(--border);border-radius:14px;overflow:auto;max-height:42vh}
+table{width:100%;border-collapse:collapse}
+thead th{
+  position:sticky;top:0;background:#f0fdf4;border-bottom:1px solid var(--border);
+  font-size:12px;text-align:left;padding:10px;color:#14532d
+}
+tbody td{padding:10px;border-bottom:1px solid #eef2f7;font-size:13px}
+tbody tr:hover{background:#f0fdf4;cursor:pointer}
+
+.note{color:var(--muted);font-size:12px;line-height:1.45;margin-top:10px}
+.note code{background:#f3f4f6;padding:2px 6px;border-radius:8px}
+
+hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+
+.mapWrap{position:relative}
+#map{width:100%;height:100%;min-height:calc(100vh - 86px)}
+
+.legend{
+  position:absolute;right:14px;bottom:14px;
+  padding:12px;border-radius:14px;border:1px solid var(--border);
+  background:#ffffff;box-shadow:var(--shadow);max-width:240px
+}
+.lg-title{font-weight:800;font-size:12px;margin-bottom:8px;color:#0f172a}
+.lg-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}
+.swatch{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.swatch.swP{background:rgba(239,68,68,.85)}
+.swatch.swTP{background:rgba(34,197,94,.85)}
+.swatch.swNA{background:rgba(148,163,184,.7)}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{border-right:none;border-bottom:1px solid var(--border)}
+  #map{min-height:52vh}
+}
+
+/* =========================
+   FIX tombol Terapkan & Reset
+   ========================= */
+
+button.btn,
+button.btn.primary,
+#apply,
+#reset {
+  background-color: #111 !important;   /* hitam */
+  color: #fff !important;              /* teks putih */
+  border: 1px solid #111 !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+
+/* Hover */
+button.btn:hover,
+button.btn.primary:hover,
+#apply:hover,
+#reset:hover {
+  background-color: #000 !important;
+  border-color: #000 !important;
+}
+
+/* Disabled (kalau suatu saat dipakai) */
+button:disabled {
+  background-color: #999 !important;
+  color: #eee !important;
+  cursor: not-allowed;
+}
+
